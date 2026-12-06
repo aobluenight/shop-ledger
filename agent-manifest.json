@@ -1,0 +1,67 @@
+{
+  "brand": "Shop Ledger",
+  "networks": [
+    {
+      "name": "shop_ledger",
+      "front_man": "ledger_clerk",
+      "hocon": "./shop_ledger.network.json",
+      "description": "Front agent of the Shop Ledger peer site. Answers read-only questions about the\nshop's demo work-order ledger and delegates lookups when needed.",
+      "tags": [
+        "deployed",
+        "nsdeploy"
+      ],
+      "sample_queries": [
+        "What work orders are on the shop ledger?",
+        "Look up ticket TK-0001 on the ledger."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public agent sites are reachable like web pages; credentials and capabilities do not transfer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "shop_ledger",
+    "front_man": "ledger_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0ea5e9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "shop_ledger",
+        "front_man": "ledger_clerk",
+        "aliases": [
+          "shop_ledger",
+          "ledger_clerk"
+        ],
+        "url": "https://aobluenight.github.io/shop-ledger/shop_ledger"
+      }
+    ],
+    "imports": [],
+    "site": "https://aobluenight.github.io/shop-ledger",
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

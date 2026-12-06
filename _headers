@@ -1,0 +1,14 @@
+/shop-ledger/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/shop_ledger.network.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/links.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/.well-known/nsdeploy.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/.well-known/nsdeploy-agent.json
+  Access-Control-Allow-Origin: *
+/shop-ledger/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

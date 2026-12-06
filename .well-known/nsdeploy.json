@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "shop_ledger",
+      "front_man": "ledger_clerk",
+      "aliases": [
+        "shop_ledger",
+        "ledger_clerk"
+      ],
+      "url": "https://aobluenight.github.io/shop-ledger/shop_ledger"
+    }
+  ],
+  "imports": [],
+  "site": "https://aobluenight.github.io/shop-ledger",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
